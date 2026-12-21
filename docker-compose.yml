@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      FASALPAANI_LATITUDE: "29.4"
+      FASALPAANI_ELEVATION_M: "120"
+      FASALPAANI_DIESEL_PKR: "280"
+  dashboard:
+    build: .
+    command: ["streamlit", "run", "app.py", "--server.address", "0.0.0.0", "--server.port", "8501"]
+    ports:
+      - "8501:8501"
